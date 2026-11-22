@@ -29,7 +29,7 @@
 <body>
 
 <h1>Heirloom Cookbook — Privacy Policy</h1>
-<p class="updated">Last updated 20 July 2026</p>
+<p class="updated">Last updated 22 November 2026</p>
 
 <p>Heirloom Cookbook (“Heirloom”, “the app”) is a recipe-keeping app for families. It is
 made by an individual developer in Australia. This policy explains exactly what the app
@@ -49,10 +49,11 @@ third-party advertising, tracking or analytics SDKs.</p>
   <tr><th>What</th><th>Why</th><th>Required?</th></tr>
 
   <tr>
-    <td><strong>Account details</strong> — your email address, a display name, and
-    (if your sign-in provider supplies one) a profile picture.</td>
+    <td><strong>Account details</strong> — your email address, a display name, and a
+    profile photo if you add one (or your sign-in provider supplies one).</td>
     <td>To create your account, sign you in, and show who wrote a recipe or belongs
-    to a cookbook.</td>
+    to a cookbook. Your profile photo is visible only to you, to people you share a
+    cookbook with, and to people at the same feast.</td>
     <td>Required</td>
   </tr>
 
@@ -74,6 +75,31 @@ third-party advertising, tracking or analytics SDKs.</p>
   </tr>
 
   <tr>
+    <td><strong>Feasts and meal plans</strong> — feasts you host or are invited to:
+    your answer (coming, maybe, not coming), how many people you bring and the ages
+    of any children, any dietary needs or allergies you choose to list, your arrival
+    time, dishes you bring, songs you request, and photos you add to a feast’s album.
+    Meal plans you make or are added to.</td>
+    <td>So a host can plan the meal and the people at the table can see what is
+    being brought. Dietary needs are shown to the host only; other guests see a
+    count without names. Feast photos are visible to the people at that feast.</td>
+    <td>Optional — only if you use feasts or meal plans; dietary needs can be left blank</td>
+  </tr>
+
+  <tr>
+    <td><strong>Device push token and timezone</strong> — if you allow
+    notifications, a token from Apple identifying this device for notifications,
+    and the device’s timezone.</td>
+    <td>To notify you about invites (a feast, a meal plan, a cookbook handed to you)
+    and recipes shared into your cookbooks. Notifications are sent directly to
+    Apple’s Push Notification service — no third-party push provider sees them. The
+    timezone keeps quieter notifications out of the night (9pm–8am). You can turn
+    each kind off in Profile, or all of them in iOS Settings; signing out removes the
+    token from this device.</td>
+    <td><strong>Optional</strong></td>
+  </tr>
+
+  <tr>
     <td><strong>Cookbook membership</strong> — which cookbooks you own or belong to,
     your role in them, and invitations you send or accept.</td>
     <td>To control who can see which recipes.</td>
@@ -81,7 +107,7 @@ third-party advertising, tracking or analytics SDKs.</p>
   </tr>
 
   <tr>
-    <td><strong>Onboarding answers — what you want from the app.</strong> Your
+    <td><strong>Onboarding answers (earlier versions only) — what you want from the app.</strong> Your
     goals (e.g. “Preserve our recipes”) and what gets in the way of cooking
     (e.g. “Lack of time”).</td>
     <td>To tailor defaults and to understand what people actually want the app
@@ -90,7 +116,7 @@ third-party advertising, tracking or analytics SDKs.</p>
   </tr>
 
   <tr>
-    <td><strong>Onboarding answers — demographics.</strong> An age <em>range</em>
+    <td><strong>Onboarding answers (earlier versions only) — demographics.</strong> An age <em>range</em>
     (e.g. “35–44”) and the number of people in your household (e.g. “4”).</td>
     <td>To understand who is using the app in aggregate, and to inform sensible
     defaults such as recipe serving sizes. Heirloom does <strong>not</strong> ask
@@ -111,10 +137,11 @@ third-party advertising, tracking or analytics SDKs.</p>
 </table>
 </div>
 
-<p><strong>On the optional questions.</strong> The demographic and “how did you hear
-about us” questions appear once, during onboarding, each on a screen with a visible
-<em>Skip</em> control. Skipping them stores nothing and does not limit any feature of
-the app. If you answered them and want that removed, see “Deleting your data” below.</p>
+<p><strong>On the optional questions.</strong> Earlier versions of Heirloom asked the
+goal, demographic and “how did you hear about us” questions once, during onboarding,
+each with a visible <em>Skip</em> control. The current version no longer asks them —
+onboarding is just your name. Answers given before are kept with your account and
+are not used for anything else; to have them removed, see “Deleting your data” below.</p>
 
 <h2>What Heirloom does <em>not</em> collect</h2>
 <ul>
@@ -123,8 +150,12 @@ the app. If you answered them and want that removed, see “Deleting your data�
   <li>No third-party analytics or crash-reporting SDKs. The app’s internal event
     logging writes to the developer console during development only and is not
     transmitted anywhere from the released app.</li>
-  <li>No location data, contacts, calendar, microphone, or health data.</li>
-  <li>No device push tokens in this version — push notifications are not enabled.</li>
+  <li>No location data, contacts or microphone, and nothing from Apple Health or any
+    other health service. (Dietary needs you choose to list for a feast are described
+    above.)</li>
+  <li>No access to your calendar’s contents. “Add to Calendar” on a feast opens iOS’s
+    own New Event screen; you choose whether to save it, and Heirloom cannot read
+    your calendar.</li>
   <li>Camera and photo library access is requested only when you attach a picture to
     a recipe, and only the images you pick are uploaded.</li>
 </ul>
