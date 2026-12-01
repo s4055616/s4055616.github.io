@@ -29,7 +29,7 @@
 <body>
 
 <h1>Heirloom Cookbook — Privacy Policy</h1>
-<p class="updated">Last updated 23 November 2026</p>
+<p class="updated">Last updated 1 December 2026</p>
 
 <p>Heirloom Cookbook (“Heirloom”, “the app”) is a recipe-keeping app for families. It is
 made by an individual developer in Australia. This policy explains exactly what the app
@@ -78,11 +78,13 @@ third-party advertising, tracking or analytics SDKs.</p>
     <td><strong>Feasts and meal plans</strong> — feasts you host or are invited to:
     your answer (coming, maybe, not coming), how many people you bring and the ages
     of any children, any dietary needs or allergies you choose to list, your arrival
-    time, dishes you bring, songs you request, and photos you add to a feast’s album.
+    time, dishes you bring, songs you request, whether you are happy to appear in the
+    feast’s photos, and photos you add to a feast’s album.
     Meal plans you make or are added to.</td>
     <td>So a host can plan the meal and the people at the table can see what is
     being brought. Dietary needs are shown to the host only; other guests see a
-    count without names. Feast photos are visible to the people at that feast.</td>
+    count without names. Feast photos are visible only to the host and the guests who
+    said they’re coming — see <a href="#feast-photos">Feast photos</a> below.</td>
     <td>Optional — only if you use feasts or meal plans; dietary needs can be left blank</td>
   </tr>
 
@@ -90,7 +92,8 @@ third-party advertising, tracking or analytics SDKs.</p>
     <td><strong>Device push token and timezone</strong> — if you allow
     notifications, a token from Apple identifying this device for notifications,
     and the device’s timezone.</td>
-    <td>To notify you about invites (a feast, a meal plan, a cookbook handed to you)
+    <td>To notify you about invites (a feast, a meal plan, an invitation to join a
+    cookbook, a cookbook handed to you)
     and recipes shared into your cookbooks. Notifications are sent directly to
     Apple’s Push Notification service — no third-party push provider sees them. The
     timezone keeps quieter notifications out of the night (9pm–8am). You can turn
@@ -150,7 +153,8 @@ are not used for anything else; to have them removed, see “Deleting your data�
   <li>No third-party analytics or crash-reporting SDKs. The app’s internal event
     logging writes to the developer console during development only and is not
     transmitted anywhere from the released app.</li>
-  <li>No location data, contacts or microphone, and nothing from Apple Health or any
+  <li>No location data (the location saved inside a feast photo is removed before
+    upload), contacts or microphone, and nothing from Apple Health or any
     other health service. (Dietary needs you choose to list for a feast are described
     above.)</li>
   <li>No calendar access unless you ask for it. “Add to Calendar” on a feast opens
@@ -160,7 +164,9 @@ are not used for anything else; to have them removed, see “Deleting your data�
     event by its title and time and delete it. Your events are never uploaded or
     stored.</li>
   <li>Camera and photo library access is requested only when you attach a picture to
-    a recipe, and only the images you pick are uploaded.</li>
+    a recipe or add photos to a feast, and only the images you pick are uploaded.
+    When you download feast photos, Heirloom asks only to <em>add</em> to your photo
+    library; it never reads the rest of it.</li>
 </ul>
 
 <h2>Where your data is stored</h2>
@@ -177,6 +183,59 @@ Photos are stored in per-user folders and served through short-lived signed link
 sign-in buttons. Their handling of that sign-in is covered by
 <a href="https://www.apple.com/legal/privacy/">Apple’s</a> and
 <a href="https://policies.google.com/privacy">Google’s</a> own privacy policies.</p>
+
+<h2 id="feast-photos">Feast photos</h2>
+<p><strong>What is stored.</strong> For each photo you add to a feast’s album,
+Heirloom stores two files: a smaller copy for the album page, and the full-size
+original exactly as it came from your phone — except that <strong>the location it
+was taken at is removed before it is uploaded</strong>. The date, time and camera
+details are kept. The files sit in a private storage area for that feast, in a folder
+for each person who added photos, in Supabase’s Sydney region, alongside a record of
+who added each photo and when.</p>
+
+<p><strong>Who can see and download them.</strong> Only the feast’s host and the
+guests who answered <em>yes</em>. Guests who answered maybe, declined, or have not
+answered cannot see or download the photos, and neither can anyone else. This is
+enforced by the database on every request — not just hidden by the app — and photos
+are fetched through private links that expire within an hour. Anyone who can see the
+album can download the full-size original of any photo in it to their own device.</p>
+
+<p><strong>Your say, at the RSVP.</strong> When you say yes to a feast, Heirloom asks
+whether you are happy for photos of you, and anyone you bring, to go in that feast’s
+album, and tells you that only the host and the guests who said yes can see them and
+save them to their phones. Your answer is saved with your RSVP, with the time you
+gave it, and you can change it whenever you change your RSVP. Answering is optional;
+only a “rather not” is shown to people adding photos. For a guest without the
+app, the host answers. Everyone adding photos is shown the names of anyone who said
+they would rather not be in photos. Heirloom cannot tell who appears in a photo — it
+does not use face recognition — so it is up to the person adding photos to respect
+those answers.</p>
+
+<p><strong>Before you add photos.</strong> The app shows “Everyone at this feast can view and save the photos.” and asks you to tap <em>Got it</em>. Your
+answer is recorded — the date and the exact wording you saw — and a photo cannot be
+added without it. By adding a photo you confirm you are happy for the people at the
+feast to see and keep it, and that the people in it would be too.</p>
+
+<p><strong>Copies people save.</strong> A photo someone has downloaded is on their
+own device, outside Heirloom. Removing it from the album cannot recall that copy, and
+what someone does with a photo they have saved — including sharing it with people
+outside the feast — is their own responsibility.</p>
+
+<p><strong>Removing photos.</strong> You can remove any photo you added, and a host
+can remove any photo from their feast. Removing a photo deletes both files and its
+record immediately. Deleting a feast deletes all of its photos; deleting your account
+deletes every photo you added and every photo at feasts you hosted. If you appear in a
+photo and want it taken down, ask the person who added it or the host, or email the
+address above and it will be removed.</p>
+
+<p><strong>Getting a copy.</strong> You can download any photo you can see in an
+album at any time. For a copy of everything you have added, email the address
+above.</p>
+
+<p><strong>Encryption.</strong> Photos are encrypted in storage and in transit by our
+hosting provider. They are not end-to-end encrypted: the developer, who operates the
+service, can technically access stored files, and does so only to keep the service
+running or to act on a removal or data request.</p>
 
 <h2>Beta testing via TestFlight</h2>
 <p>While Heirloom is distributed through TestFlight, Apple provides the developer with
